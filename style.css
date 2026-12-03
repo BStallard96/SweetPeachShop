@@ -349,6 +349,13 @@ h1 {
   color: #514a44;
 }
 
+/* Reserve room for feedback so the product grid does not jump when it appears. */
+#cart-feedback {
+  min-height: 3em;
+  line-height: 1.5;
+  color: #514a44;
+}
+
 @media (max-width: 900px) {
   .product-grid {
     grid-template-columns: repeat(2, 1fr);

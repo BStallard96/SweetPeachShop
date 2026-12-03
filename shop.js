@@ -2,6 +2,7 @@ const cart = loadCart();
 
 const cartCountElement = document.querySelector("#cart-count");
 const productGridElement = document.querySelector("#product-grid");
+const cartFeedbackElement = document.querySelector("#cart-feedback");
 
 cartCountElement.textContent = cart.length;
 
@@ -34,6 +35,8 @@ Object.keys(products).forEach(function (productId) {
     cart.push(button.dataset.productId);
     localStorage.setItem("sweetPeachCart", JSON.stringify(cart));
     cartCountElement.textContent = cart.length;
+    // Confirm the addition without moving the customer away from the shop.
+    cartFeedbackElement.textContent = `${product.name} added to cart. Items in cart: ${cart.length}.`;
   });
 
   card.appendChild(image);
