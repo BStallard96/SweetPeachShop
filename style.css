@@ -234,13 +234,26 @@ h1 {
   color: #514a44;
 }
 
+/* Let the controls move below the product text when space is tight. */
 .cart-item {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
   padding: 16px 0;
   border-bottom: 1px solid #d8d3cc;
+}
+
+.cart-item-text {
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+}
+
+.cart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .cart-item button {
