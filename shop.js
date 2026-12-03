@@ -2,20 +2,44 @@ const savedCart = localStorage.getItem("sweetPeachCart");
 const cart = savedCart ? JSON.parse(savedCart) : [];
 
 const cartCountElement = document.querySelector("#cart-count");
+const productGridElement = document.querySelector("#product-grid");
 
 cartCountElement.textContent = cart.length;
 
-const addToCartButtons = document.querySelectorAll(".add-to-cart");
+// Build every card from the catalog instead of repeating product details in HTML.
+Object.keys(products).forEach(function (productId) {
+  const product = products[productId];
 
-addToCartButtons.forEach(function (button) {
+  const card = document.createElement("article");
+  card.classList.add("product-card");
+
+  const image = document.createElement("img");
+  image.src = product.image;
+  image.alt = product.imageAlt;
+
+  const heading = document.createElement("h2");
+  heading.textContent = product.name;
+
+  const price = document.createElement("p");
+  price.textContent = `$${product.price.toFixed(2)}`;
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.classList.add("add-to-cart");
+  button.dataset.productId = productId;
+  button.textContent = "Add to Cart";
+  button.setAttribute("aria-label", `Add ${product.name} to cart`);
+
   button.addEventListener("click", function () {
-    const productId = button.dataset.productId;
-    console.log("Selected product:", productId);
-
-    cart.push(productId);
+    // Each saved ID represents one pair; repeated IDs increase the quantity.
+    cart.push(button.dataset.productId);
     localStorage.setItem("sweetPeachCart", JSON.stringify(cart));
-
-    console.log("Cart:", JSON.stringify(cart));
     cartCountElement.textContent = cart.length;
   });
+
+  card.appendChild(image);
+  card.appendChild(heading);
+  card.appendChild(price);
+  card.appendChild(button);
+  productGridElement.appendChild(card);
 });

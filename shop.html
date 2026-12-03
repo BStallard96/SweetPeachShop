@@ -13,6 +13,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <script src="products.js" defer></script>
     <script src="shop.js" defer></script>
   </head>
 
@@ -49,54 +50,8 @@
       <h1>Shop All Earrings</h1>
       <p>Browse our handmade earrings.</p>
       <p>Items in cart: <span id="cart-count">0</span></p>
-      <div class="product-grid">
-        <article class="product-card">
-          <img
-            src="images/pumpkin-dangles.jpg"
-            alt="Orange pumpkin dangle earrings with gold-colored hooks"
-          />
-          <h2>Pumpkin Dangles</h2>
-          <p>$8.00</p>
-          <button
-            type="button"
-            class="add-to-cart"
-            data-product-id="pumpkin-dangles"
-          >
-            Add to Cart
-          </button>
-        </article>
-        <article class="product-card">
-          <img
-            src="images/pumpkin-studs.jpg"
-            alt="Orange pumpkin stud earrings on a display card"
-          />
-          <h2>Pumpkin Studs</h2>
-          <p>$6.00</p>
-          <button
-            type="button"
-            class="add-to-cart"
-            data-product-id="pumpkin-studs"
-          >
-            Add to Cart
-          </button>
-        </article>
-
-        <article class="product-card">
-          <img
-            src="images/acorn-studs.jpg"
-            alt="Acorn stud earrings with brown textured tops and tan bottoms"
-          />
-          <h2>Acorn Studs</h2>
-          <p>$6.00</p>
-          <button
-            type="button"
-            class="add-to-cart"
-            data-product-id="acorn-studs"
-          >
-            Add to Cart
-          </button>
-        </article>
-      </div>
+      <!-- shop.js builds the product cards from the shared catalog. -->
+      <div class="product-grid" id="product-grid"></div>
     </main>
   </body>
 </html>

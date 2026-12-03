@@ -1,9 +1,3 @@
-const products = {
-  "pumpkin-dangles": { name: "Pumpkin Dangles", price: 8 },
-  "pumpkin-studs": { name: "Pumpkin Studs", price: 6 },
-  "acorn-studs": { name: "Acorn Studs", price: 6 },
-};
-
 const savedCart = localStorage.getItem("sweetPeachCart");
 
 const cart = savedCart ? JSON.parse(savedCart) : [];
