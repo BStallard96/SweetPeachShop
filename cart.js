@@ -1,6 +1,4 @@
-const savedCart = localStorage.getItem("sweetPeachCart");
-
-const cart = savedCart ? JSON.parse(savedCart) : [];
+const cart = loadCart();
 
 const quantities = {};
 
