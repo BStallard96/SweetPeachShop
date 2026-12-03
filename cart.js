@@ -26,9 +26,28 @@ Object.keys(quantities).forEach(function (productId) {
   const itemElement = document.createElement("div");
   itemElement.classList.add("cart-item");
 
-  const itemText = document.createElement("span");
+  // Reuse the catalog photo so Shop and Cart show the same product.
+  const image = document.createElement("img");
+  image.classList.add("cart-item-image");
+  image.src = product.image;
+  image.alt = product.imageAlt;
+
+  const itemText = document.createElement("div");
   itemText.classList.add("cart-item-text");
-  itemText.textContent = `${product.name} (Qty: ${quantity}): $${lineTotal.toFixed(2)}`;
+
+  const name = document.createElement("h2");
+  name.textContent = product.name;
+
+  const quantityText = document.createElement("p");
+  quantityText.textContent = `Quantity: ${quantity} · $${product.price.toFixed(2)} each`;
+
+  const totalText = document.createElement("p");
+  totalText.classList.add("cart-line-total");
+  totalText.textContent = `Item total: $${lineTotal.toFixed(2)}`;
+
+  itemText.appendChild(name);
+  itemText.appendChild(quantityText);
+  itemText.appendChild(totalText);
 
   const controls = document.createElement("div");
   controls.classList.add("cart-controls");
@@ -60,6 +79,7 @@ Object.keys(quantities).forEach(function (productId) {
 
   controls.appendChild(addButton);
   controls.appendChild(removeButton);
+  itemElement.appendChild(image);
   itemElement.appendChild(itemText);
   itemElement.appendChild(controls);
   cartItemsElement.appendChild(itemElement);

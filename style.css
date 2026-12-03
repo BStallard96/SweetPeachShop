@@ -234,20 +234,43 @@ h1 {
   color: #514a44;
 }
 
-/* Let the controls move below the product text when space is tight. */
+/* Give the photo its own column and let the details use the remaining space. */
 .cart-item {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  padding: 16px 0;
+  gap: 20px;
+  padding: 24px 0;
   border-bottom: 1px solid #d8d3cc;
 }
 
+.cart-item-image {
+  width: 80px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
 .cart-item-text {
-  flex: 1 1 200px;
+  min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.cart-item-text h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.cart-item-text p {
+  margin: 6px 0 0;
+  line-height: 1.5;
+  color: #514a44;
+}
+
+.cart-item-text .cart-line-total {
+  color: #2e2e2e;
+  font-weight: 600;
 }
 
 .cart-controls {
@@ -354,5 +377,14 @@ h1 {
 @media (max-width: 600px) {
   .product-grid {
     grid-template-columns: 1fr;
+  }
+  /* Keep the photo and details together, with controls beneath the details. */
+  .cart-item {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cart-item .cart-controls {
+    grid-column: 2;
   }
 }
