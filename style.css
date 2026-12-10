@@ -356,6 +356,15 @@ h1 {
   color: #514a44;
 }
 
+.demo-notice {
+  margin: 24px 0;
+  padding: 16px;
+  border: 1px solid #d8d3cc;
+  border-radius: 5px;
+  color: #514a44;
+  line-height: 1.6;
+}
+
 @media (max-width: 900px) {
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -393,5 +402,29 @@ h1 {
 
   .cart-item .cart-controls {
     grid-column: 2;
+  }
+
+  /* Keep the hero text within comfortable margins on phones. */
+  /* Show the earrings on phones and give the text its own space below. */
+  .hero img {
+    height: 300px;
+    object-position: right center;
+  }
+
+  .hero-text {
+    position: static;
+    transform: none;
+    padding: 32px 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 32px;
+    max-width: none;
+    line-height: 1.2;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+    line-height: 1.5;
   }
 }
