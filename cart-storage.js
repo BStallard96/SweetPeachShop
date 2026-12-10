@@ -25,3 +25,13 @@ function loadCart() {
     return [];
   }
 }
+function saveCart(updatedCart) {
+  try {
+    localStorage.setItem("sweetPeachCart", JSON.stringify(updatedCart));
+    return true;
+  } catch (error) {
+    // Let the page explain the failure without claiming the change was saved.
+    console.warn("Could not save the cart.", error);
+    return false;
+  }
+}

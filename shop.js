@@ -1,4 +1,4 @@
-const cart = loadCart();
+let cart = loadCart();
 
 const cartCountElement = document.querySelector("#cart-count");
 const productGridElement = document.querySelector("#product-grid");
@@ -31,11 +31,18 @@ Object.keys(products).forEach(function (productId) {
   button.setAttribute("aria-label", `Add ${product.name} to cart`);
 
   button.addEventListener("click", function () {
-    // Each saved ID represents one pair; repeated IDs increase the quantity.
-    cart.push(button.dataset.productId);
-    localStorage.setItem("sweetPeachCart", JSON.stringify(cart));
+    // Prepare a separate array so a failed save leaves the current cart intact.
+    const updatedCart = cart.slice();
+    updatedCart.push(productId);
+
+    if (!saveCart(updatedCart)) {
+      cartFeedbackElement.textContent =
+        "We couldn't save your cart change. Please try again. Your cart is unchanged.";
+      return;
+    }
+
+    cart = updatedCart;
     cartCountElement.textContent = cart.length;
-    // Confirm the addition without moving the customer away from the shop.
     cartFeedbackElement.textContent = `${product.name} added to cart. Items in cart: ${cart.length}.`;
   });
 

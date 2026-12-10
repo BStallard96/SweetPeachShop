@@ -1,5 +1,6 @@
-const cart = loadCart();
+let cart = loadCart();
 const cartItemsElement = document.querySelector("#cart-items");
+const cartFeedbackElement = document.querySelector("#cart-feedback");
 const continueShoppingLink = document.querySelector('main a[href="shop.html"]');
 
 function renderCart(focusProductId, focusAction) {
@@ -61,9 +62,19 @@ function renderCart(focusProductId, focusAction) {
     addButton.setAttribute("aria-label", `Add one pair of ${product.name}`);
 
     addButton.addEventListener("click", function () {
-      cart.push(productId);
-      localStorage.setItem("sweetPeachCart", JSON.stringify(cart));
+      // Keep the current cart unchanged unless saving succeeds.
+      const updatedCart = cart.slice();
+      updatedCart.push(productId);
+
+      if (!saveCart(updatedCart)) {
+        cartFeedbackElement.textContent =
+          "We couldn't save your cart change. Please try again. Your cart is unchanged.";
+        return;
+      }
+
+      cart = updatedCart;
       renderCart(productId, "add");
+      cartFeedbackElement.textContent = `${product.name} quantity increased. Items in cart: ${cart.length}.`;
     });
 
     const removeButton = document.createElement("button");
@@ -75,10 +86,20 @@ function renderCart(focusProductId, focusAction) {
     );
 
     removeButton.addEventListener("click", function () {
-      const itemIndex = cart.indexOf(productId);
-      cart.splice(itemIndex, 1);
-      localStorage.setItem("sweetPeachCart", JSON.stringify(cart));
+      // Remove from a copy first so a failed save does not change the cart.
+      const updatedCart = cart.slice();
+      const itemIndex = updatedCart.indexOf(productId);
+      updatedCart.splice(itemIndex, 1);
+
+      if (!saveCart(updatedCart)) {
+        cartFeedbackElement.textContent =
+          "We couldn't save your cart change. Please try again. Your cart is unchanged.";
+        return;
+      }
+
+      cart = updatedCart;
       renderCart(productId, "remove");
+      cartFeedbackElement.textContent = `One pair of ${product.name} removed. Items in cart: ${cart.length}.`;
     });
 
     // Remember the replacement for the button the customer just used.
