@@ -404,7 +404,6 @@ h1 {
     grid-column: 2;
   }
 
-  /* Keep the hero text within comfortable margins on phones. */
   /* Show the earrings on phones and give the text its own space below. */
   .hero img {
     height: 300px;
