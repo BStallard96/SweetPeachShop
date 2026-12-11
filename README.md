@@ -23,6 +23,20 @@ The project currently runs locally. Public deployment is planned.
 - Validation of malformed saved data and outdated product IDs.
 - Expandable FAQs using native HTML details and summary elements.
 
+## Screenshots
+
+### Home on desktop
+
+![Sweet Peach Shop homepage with branded hero image](screenshots/home-desktop.png)
+
+### Shop on desktop
+
+![Product catalog showing three handmade earring designs](screenshots/shop-desktop.png)
+
+### Cart on mobile
+
+<img src="screenshots/cart-mobile.png" alt="Mobile shopping cart with product photos, quantity controls, and subtotal" width="375" />
+
 ## Technologies
 
 - HTML for page structure and semantic elements.
