@@ -8,7 +8,7 @@ I am building this project to develop my web development skills and create the f
 
 This is a frontend portfolio demo. Visitors can browse products and manage a shopping cart, but checkout is unavailable. No orders or payments are processed.
 
-The project currently runs locally. Public deployment is planned.
+The portfolio demo is publicly available: [Visit Sweet Peach Shop](https://sweetpeachshop.com).
 
 ## Features
 
@@ -113,7 +113,6 @@ These checks are manual. An automated test suite has not yet been added.
 ## Planned improvements
 
 - Add automated tests for cart behavior and storage validation.
-- Publish a public portfolio demo.
 - Connect product and order data to a backend and database.
 - Build authenticated product and order management.
 - Add inventory handling and Stripe checkout.
